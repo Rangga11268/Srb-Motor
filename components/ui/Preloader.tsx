@@ -32,7 +32,7 @@ export function Preloader() {
             className="flex flex-col items-center"
           >
             <Image
-              src="/assets/icon/logo trans.webp"
+              src="/assets/icon/logo-trans.webp"
               alt="SRB Logo"
               width={128}
               height={128}

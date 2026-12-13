@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     siteName: "SRB Motors",
     images: [
       {
-        url: "/assets/icon/logo trans.webp",
+        url: "/assets/icon/logo-trans.webp",
         width: 1200,
         height: 630,
         alt: "SRB Motors Logo",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     title: "SRB Motors Bekasi | Dealer Motor Baru Honda & Yamaha Premium",
     description:
       "Dealer motor baru Honda & Yamaha premium terbaik di Bekasi. Unit 100% resmi, proses transparan, dan pelayanan eksklusif.",
-    images: ["/assets/icon/logo trans.webp"],
+    images: ["/assets/icon/logo-trans.webp"],
   },
 };
 
@@ -93,7 +93,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${inter.variable} ${syne.variable} ${manrope.variable} ${spaceGrotesk.variable}`}
     >
       <body className="font-sans antialiased bg-white text-[#262626] selection:bg-[#1c69d4] selection:text-white overflow-x-hidden">

@@ -563,7 +563,7 @@ export default function Home() {
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <span className="text-[#1c69d4] uppercase tracking-[0.2em] text-xs font-bold font-sans block mb-3">
-                  // Lokasi Showroom Kami
+                  {"// Lokasi Showroom Kami"}
                 </span>
                 <h2 className="text-4xl md:text-5xl font-light uppercase tracking-tight text-white leading-tight">
                   KUNJUNGI <span className="font-bold">SRB MOTOR</span>

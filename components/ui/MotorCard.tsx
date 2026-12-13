@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import Image from "next/image";
+import { parsePrice } from "@/lib/utils";
 
 interface Motor {
   id: string;
@@ -21,10 +22,11 @@ interface MotorCardProps {
 
 export function MotorCard({ motor }: MotorCardProps) {
   const [imageLoading, setImageLoading] = useState(true);
+  const [imgError, setImgError] = useState(false);
 
   const formatPrice = (priceStr: string) => {
-    const cleanPrice = parseInt(priceStr.replace(/[^0-9]/g, ""));
-    return isNaN(cleanPrice) ? priceStr : cleanPrice.toLocaleString("id-ID");
+    const cleanPrice = parsePrice(priceStr);
+    return cleanPrice === 0 ? priceStr : cleanPrice.toLocaleString("id-ID");
   };
 
   // Check if item is "sold out" or similar (for demo, let's assume all are available, or mark specific ones)
@@ -53,7 +55,7 @@ export function MotorCard({ motor }: MotorCardProps) {
             <div className="absolute inset-0 animate-pulse bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 z-10" />
           )}
           <Image
-            src={motor.image}
+            src={imgError ? "/assets/img/no-image.webp" : motor.image}
             alt={motor.name}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -61,6 +63,10 @@ export function MotorCard({ motor }: MotorCardProps) {
               !isAvailable ? "opacity-30 grayscale" : ""
             } ${imageLoading ? "opacity-0" : "opacity-100 transition-opacity duration-300"}`}
             onLoad={() => setImageLoading(false)}
+            onError={() => {
+              setImgError(true);
+              setImageLoading(false);
+            }}
             loading="lazy"
           />
         </div>

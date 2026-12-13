@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Calculator, Send } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, parsePrice } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface CreditCalculatorProps {
@@ -12,7 +12,7 @@ interface CreditCalculatorProps {
 
 export function CreditCalculator({ price, motorName }: CreditCalculatorProps) {
   // Parse price string to number ("Rp. 32.365.000,-" -> 32365000)
-  const numericPrice = parseInt(price.replace(/[^0-9]/g, ""));
+  const numericPrice = parsePrice(price);
 
   const [dpPercentage, setDpPercentage] = useState(20);
   const [tenor, setTenor] = useState(35);
