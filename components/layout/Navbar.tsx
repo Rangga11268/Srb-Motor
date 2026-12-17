@@ -10,7 +10,6 @@ import {
   Menu,
   X,
   Search,
-  Phone,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { motors } from "@/lib/motor-data";

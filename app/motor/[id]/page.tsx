@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { motors } from "@/lib/motor-data";
+import { parsePrice } from "@/lib/utils";
 import MotorDetailClient from "./MotorDetailClient";
 
 interface PageProps {
@@ -40,5 +41,39 @@ export default async function MotorDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <MotorDetailClient motor={motor} />;
+  const numericPrice = parsePrice(motor.price);
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: motor.name,
+    brand: {
+      "@type": "Brand",
+      name: motor.brand,
+    },
+    category: motor.category,
+    description: motor.description,
+    image: motor.image.startsWith("http")
+      ? motor.image
+      : `https://srb-motor.vercel.app${motor.image}`,
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "IDR",
+      price: numericPrice > 0 ? numericPrice : undefined,
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "MotorcycleDealer",
+        name: "SRB Motors Bekasi",
+      },
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <MotorDetailClient motor={motor} />
+    </>
+  );
 }

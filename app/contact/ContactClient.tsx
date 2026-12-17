@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -151,14 +151,14 @@ Tlp:`;
       icon: <Mail size={24} />,
       title: "EMAIL KORPORAT",
       desc: "Untuk keperluan B2B, legal, dan kerja sama.",
-      value: "support@srbmotor.com",
+      value: "srbmotorsbekasi@gmail.com",
       bg: "bg-[#1c69d4]",
       text: "text-white",
       descClass: "text-blue-100",
       border: "border-[#1c69d4]",
       hoverText: "group-hover:text-blue-200",
       hoverBg: "hover:bg-black",
-      link: "mailto:support@srbmotor.com",
+      link: "mailto:srbmotorsbekasi@gmail.com",
     },
   ];
 

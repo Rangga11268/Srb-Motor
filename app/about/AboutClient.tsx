@@ -6,19 +6,13 @@ import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import {
-  Heart,
-  Users,
-  Trophy,
-  CheckCircle,
   MapPin,
-  ShieldCheck,
   Phone,
   Clock,
   ExternalLink,
   Wrench,
   Store,
   Navigation,
-  MessageSquare,
   AlertCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

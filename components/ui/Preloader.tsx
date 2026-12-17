@@ -8,10 +8,12 @@ export function Preloader() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Shorter, cleaner loading experience
+    const alreadyShown = sessionStorage.getItem("srb_preloaded");
+    const delay = alreadyShown ? 0 : 500;
     const timer = setTimeout(() => {
+      sessionStorage.setItem("srb_preloaded", "1");
       setIsLoading(false);
-    }, 1500);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, []);

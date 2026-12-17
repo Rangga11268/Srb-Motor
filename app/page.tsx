@@ -1,15 +1,13 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MotorCard } from "@/components/ui/MotorCard";
 import { Logo } from "@/components/ui/Logo";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { QuickSearchBar } from "@/components/home/QuickSearchBar";
+import { ShowroomMap } from "@/components/home/ShowroomMap";
 import { motors } from "@/lib/motor-data";
 import {
   ChevronRight,
@@ -22,16 +20,32 @@ import {
   MapPin,
   Bike,
   MessageCircle,
-  Gauge,
   Users,
   Award,
   Navigation,
 } from "lucide-react";
 
+const dealerJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MotorcycleDealer",
+  name: "SRB Motors Bekasi",
+  url: "https://srb-motor.vercel.app",
+  image: "https://srb-motor.vercel.app/assets/icon/logo-trans.webp",
+  telephone: "+628978638849",
+  email: "srbmotorsbekasi@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bekasi",
+    addressRegion: "Jawa Barat",
+    addressCountry: "ID",
+  },
+  sameAs: [
+    "https://wa.me/628978638849",
+    "https://www.tiktok.com/@srb.motors",
+  ],
+};
+
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [mapActive, setMapActive] = useState(false);
-  const router = useRouter();
 
   const brandLogos = {
     Honda: "/assets/img/honda/Honda-Beat-Sporty-Deluxe-SmartKey-Matte-Black.webp",
@@ -63,15 +77,12 @@ export default function Home() {
     motors.find((m) => m.id === "honda-beat-smartkey"),
   ].filter(Boolean) as typeof motors;
 
-  const handleSearchSubmit = () => {
-    if (searchQuery.trim()) {
-      router.push(`/gallery?search=${encodeURIComponent(searchQuery.trim())}`);
-    }
-  };
-
-
   return (
     <main className="min-h-screen bg-white text-[#262626] font-sans antialiased overflow-x-hidden selection:bg-[#1c69d4] selection:text-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(dealerJsonLd) }}
+      />
       <Navbar />
 
       {/* HERO SLIDER SECTION (Cinematic Style) */}
@@ -138,29 +149,7 @@ export default function Home() {
             </h3>
             <p className="text-[#757575] text-sm">Temukan unit spesifik</p>
           </div>
-          <div className="flex-1 w-full max-w-2xl">
-            <div className="flex flex-col sm:flex-row shadow-sm border border-gray-300 rounded-none bg-white">
-              <div className="flex-1 flex items-center px-4 py-2">
-                <Search className="w-5 h-5 text-[#b0b0b0] mr-3" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleSearchSubmit();
-                  }}
-                  placeholder="Cth: NMAX, Beat, PCX..."
-                  className="w-full border-none focus:ring-0 text-base text-[#262626] bg-transparent py-3 placeholder:text-[#bbbbbb] font-sans outline-none"
-                />
-              </div>
-              <button
-                onClick={handleSearchSubmit}
-                className="px-8 py-4 bg-[#1c69d4] hover:bg-[#0653b6] text-white font-bold uppercase text-xs tracking-widest transition-colors rounded-none cursor-pointer"
-              >
-                Cari Unit
-              </button>
-            </div>
-          </div>
+          <QuickSearchBar />
         </div>
       </section>
 
@@ -476,12 +465,7 @@ export default function Home() {
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           <div className="flex flex-col items-center text-center space-y-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="space-y-4"
-            >
+            <div className="space-y-4">
               <span className="text-[#1c69d4] font-black text-[10px] tracking-[0.5em] uppercase block">
                 SRB MOTOR - SINAR SURYA MATAHARI DIGITAL
               </span>
@@ -501,16 +485,10 @@ export default function Home() {
                 <br className="hidden md:block" />
                 Transaksi aman, proses cepat, dan unit siap diantarkan.
               </p>
-            </motion.div>
+            </div>
 
             {/* Mockup Poster Showcase */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="relative w-full max-w-5xl aspect-[16/10] overflow-hidden border border-zinc-800 bg-zinc-950/50 p-2 md:p-4 shadow-[0_0_80px_rgba(28,105,212,0.15)] group/poster"
-            >
+            <div className="relative w-full max-w-5xl aspect-[16/10] overflow-hidden border border-zinc-800 bg-zinc-950/50 p-2 md:p-4 shadow-[0_0_80px_rgba(28,105,212,0.15)] group/poster">
               <div className="relative w-full h-full overflow-hidden">
                 <Image
                   src="/assets/promotion/promotionPoster.webp"
@@ -521,14 +499,9 @@ export default function Home() {
                   loading="lazy"
                 />
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-            >
+            <div>
               <Link
                 href="/gallery"
                 className="inline-flex items-center gap-6 px-16 py-6 bg-white text-black hover:bg-[#1c69d4] hover:text-white transition-all duration-500 font-black text-[12px] tracking-[0.3em] uppercase group/btn relative overflow-hidden shadow-[0_0_50px_rgba(28,105,212,0.3)] hover:shadow-[0_0_80px_rgba(28,105,212,0.6)]"
@@ -537,7 +510,7 @@ export default function Home() {
                 <ArrowRight className="w-5 h-5 relative z-10 group-hover/btn:translate-x-3 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 ease-in-out"></div>
               </Link>
-            </motion.div>
+            </div>
 
             {/* Fine Industrial Detail */}
             <div className="flex items-center gap-4 pt-12 opacity-30">
@@ -627,42 +600,7 @@ export default function Home() {
 
             {/* Custom Styled Map Frame */}
             <div className="lg:col-span-7">
-              <div 
-                className="relative w-full h-[450px] border border-zinc-800 shadow-[0_0_60px_rgba(28,105,212,0.1)] bg-zinc-950 p-2 md:p-3 overflow-hidden group"
-                onMouseLeave={() => setMapActive(false)}
-              >
-                {/* Decorative border overlays */}
-                <div className="absolute top-0 left-0 w-8 h-8 border-t border-l border-[#1c69d4] z-20 pointer-events-none group-hover:scale-[1.1] transition-transform" />
-                <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-[#1c69d4] z-20 pointer-events-none group-hover:scale-[1.1] transition-transform" />
-                <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-[#1c69d4] z-20 pointer-events-none group-hover:scale-[1.1] transition-transform" />
-                <div className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-[#1c69d4] z-20 pointer-events-none group-hover:scale-[1.1] transition-transform" />
-                
-                {/* Interactive Click-to-Activate Map Overlay */}
-                {!mapActive && (
-                  <div 
-                    onClick={() => setMapActive(true)}
-                    className="absolute inset-0 bg-black/45 hover:bg-black/25 transition-colors z-10 flex flex-col items-center justify-center cursor-pointer text-white p-4 text-center"
-                  >
-                    <div className="px-6 py-3 bg-zinc-950 border border-zinc-800 text-[9px] font-black uppercase tracking-[0.2em] flex items-center gap-2.5 shadow-2xl backdrop-blur-sm select-none">
-                      <Navigation className="w-3.5 h-3.5 text-[#1c69d4] animate-pulse" />
-                      Klik untuk interaksi peta
-                    </div>
-                  </div>
-                )}
-
-                {/* Embedded Styled Map Iframe */}
-                <div className="w-full h-full relative overflow-hidden grayscale contrast-[1.1] invert opacity-80 group-hover:opacity-100 group-hover:grayscale-0 group-hover:invert-0 transition-all duration-700">
-                  <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.4623780824445!2d107.0002294108153!3d-6.202572560735418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6989612b68d3c1%3A0xa345594d8a856780!2sSRB%20Motor%20Bekasi!5e0!3m2!1sid!2sid!4v1781607811201!5m2!1sid!2sid"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0, pointerEvents: mapActive ? "auto" : "none" }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
-              </div>
+              <ShowroomMap />
             </div>
           </div>
         </div>

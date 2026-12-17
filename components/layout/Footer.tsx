@@ -10,11 +10,23 @@ import {
   Instagram,
   Youtube,
   Mail,
-  Phone,
   MapPin,
   ChevronRight,
   ShieldCheck,
 } from "lucide-react";
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52V6.8a4.84 4.84 0 0 1-1-.11Z" />
+    </svg>
+  );
+}
 
 export function Footer({ compact = false }: { compact?: boolean }) {
   const currentYear = new Date().getFullYear();
@@ -36,10 +48,11 @@ export function Footer({ compact = false }: { compact?: boolean }) {
       "Dealer motor terpercaya dengan proses kredit mudah, transparan, dan bergaransi resmi.",
     contact_address: "Jl. Lori Sakti No.22, RT.001/RW.001, Kaliabang Tengah, Kec. Bekasi Utara, Kota Bks, Jawa Barat 17125",
     contact_phone: "+62 897 8638 849",
-    contact_email: "halo@srbmotor.id",
+    contact_email: "srbmotorsbekasi@gmail.com",
     social_instagram: "https://instagram.com",
     social_facebook: "https://facebook.com",
     social_youtube: "https://youtube.com",
+    social_tiktok: "https://www.tiktok.com/@srb.motors",
   };
 
   return (
@@ -225,15 +238,17 @@ export function Footer({ compact = false }: { compact?: boolean }) {
             </span>
             <div className="flex items-center gap-2">
               {[
-                { Icon: Instagram, href: settings.social_instagram },
-                { Icon: Facebook, href: settings.social_facebook },
-                { Icon: Youtube, href: settings.social_youtube },
-              ].map(({ Icon, href }, i) => (
+                { Icon: Instagram, href: settings.social_instagram, label: "Instagram" },
+                { Icon: Facebook, href: settings.social_facebook, label: "Facebook" },
+                { Icon: Youtube, href: settings.social_youtube, label: "YouTube" },
+                { Icon: TikTokIcon, href: settings.social_tiktok, label: "TikTok" },
+              ].map(({ Icon, href, label }, i) => (
                 <a
                   key={i}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={label}
                   className="w-10 h-10 border border-gray-800 text-[#757575] bg-transparent flex items-center justify-center hover:bg-[#111111] hover:text-white transition-colors rounded-none"
                 >
                   <Icon className="w-4 h-4" />
