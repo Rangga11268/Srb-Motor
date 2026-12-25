@@ -208,7 +208,7 @@ export const yamahaMotors: MotorSpec[] = [
     "price": "Rp. 27.350.000,-",
     "image": "https://www.yamaha-motor.co.id/uploads/products/featured_image/202601210138425928P94164.png",
     "category": "MAXI",
-    "description": "1/ Tunggal • Automatic • Injeksi",
+    "description": "155 cc • Automatic • Injeksi",
     "specifications": [
         {
             "label": "Tipe Mesin",
@@ -216,7 +216,7 @@ export const yamahaMotors: MotorSpec[] = [
         },
         {
             "label": "Kapasitas Mesin",
-            "value": "1/ Tunggal"
+            "value": "155 cc"
         },
         {
             "label": "Sistem Bahan Bakar",

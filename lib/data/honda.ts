@@ -595,7 +595,7 @@ export const hondaMotors: MotorSpec[] = [
     "price": "Rp. 94.816.000.-",
     "image": "https://www.hondacengkareng.com/wp-content/uploads/2021/12/FORZA.png",
     "category": "PREMIUM",
-    "description": "110cc \u2022 Otomatis \u2022 PGM-FI",
+    "description": "250cc \u2022 Otomatis \u2022 PGM-FI",
     "specifications": [
         {
             "label": "Tipe Mesin",
@@ -603,7 +603,7 @@ export const hondaMotors: MotorSpec[] = [
         },
         {
             "label": "Kapasitas Mesin",
-            "value": "110 cc"
+            "value": "249,6 cc"
         },
         {
             "label": "Sistem Bahan Bakar",
@@ -949,23 +949,23 @@ export const hondaMotors: MotorSpec[] = [
     "price": "Rp. 40.000.000.-",
     "image": "https://www.hondacengkareng.com/wp-content/uploads/2023/08/Honda-EM1-Innovative-White.jpg",
     "category": "CITY",
-    "description": "110cc \u2022 Otomatis \u2022 PGM-FI",
+    "description": "Listrik \u2022 Otomatis",
     "specifications": [
         {
             "label": "Tipe Mesin",
-            "value": "-"
+            "value": "Listrik"
         },
         {
             "label": "Kapasitas Mesin",
-            "value": "110 cc"
+            "value": "-"
         },
         {
-            "label": "Sistem Bahan Bakar",
-            "value": "Injeksi (PGM-FI)"
+            "label": "Sistem Baterai",
+            "value": "-"
         },
         {
             "label": "Transmisi",
-            "value": "Otomatis, V-Matic"
+            "value": "Otomatis"
         },
         {
             "label": "Daya Maksimum",
@@ -973,7 +973,7 @@ export const hondaMotors: MotorSpec[] = [
         },
         {
             "label": "Torsi Maksimum",
-            "value": "90 Nm/25 rpm"
+            "value": "-"
         },
         {
             "label": "Tipe / Varian",
@@ -992,23 +992,23 @@ export const hondaMotors: MotorSpec[] = [
     "price": "Rp. 54.450.000.-",
     "image": "https://www.hondacengkareng.com/wp-content/uploads/2026/04/Honda-CUV-e-RoadSync-Duo-Quantum-Matte-White.jpg",
     "category": "CITY",
-    "description": "110cc \u2022 Otomatis \u2022 PGM-FI",
+    "description": "Listrik \u2022 Otomatis",
     "specifications": [
         {
             "label": "Tipe Mesin",
-            "value": "-"
+            "value": "Listrik"
         },
         {
             "label": "Kapasitas Mesin",
-            "value": "110 cc"
+            "value": "-"
         },
         {
-            "label": "Sistem Bahan Bakar",
-            "value": "Injeksi (PGM-FI)"
+            "label": "Sistem Baterai",
+            "value": "-"
         },
         {
             "label": "Transmisi",
-            "value": "Otomatis, V-Matic"
+            "value": "Otomatis"
         },
         {
             "label": "Daya Maksimum",
@@ -1016,7 +1016,7 @@ export const hondaMotors: MotorSpec[] = [
         },
         {
             "label": "Torsi Maksimum",
-            "value": "22 Nm / 2.300 rpm"
+            "value": "-"
         },
         {
             "label": "Tipe / Varian",
@@ -1035,23 +1035,23 @@ export const hondaMotors: MotorSpec[] = [
     "price": "Rp. 28.000.000.-",
     "image": "https://www.hondacengkareng.com/wp-content/uploads/2026/04/ICON.jpg",
     "category": "CITY",
-    "description": "110cc \u2022 Otomatis \u2022 PGM-FI",
+    "description": "Listrik \u2022 Otomatis",
     "specifications": [
         {
             "label": "Tipe Mesin",
-            "value": "-"
+            "value": "Listrik"
         },
         {
             "label": "Kapasitas Mesin",
-            "value": "110 cc"
+            "value": "-"
         },
         {
-            "label": "Sistem Bahan Bakar",
-            "value": "Injeksi (PGM-FI)"
+            "label": "Sistem Baterai",
+            "value": "-"
         },
         {
             "label": "Transmisi",
-            "value": "Otomatis, V-Matic"
+            "value": "Otomatis"
         },
         {
             "label": "Daya Maksimum",
@@ -1059,7 +1059,7 @@ export const hondaMotors: MotorSpec[] = [
         },
         {
             "label": "Torsi Maksimum",
-            "value": "85 Nm / 110 rpm"
+            "value": "-"
         },
         {
             "label": "Tipe / Varian",

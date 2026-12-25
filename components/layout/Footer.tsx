@@ -6,9 +6,6 @@ import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import {
-  Facebook,
-  Instagram,
-  Youtube,
   Mail,
   MapPin,
   ChevronRight,
@@ -49,9 +46,6 @@ export function Footer({ compact = false }: { compact?: boolean }) {
     contact_address: "Jl. Lori Sakti No.22, RT.001/RW.001, Kaliabang Tengah, Kec. Bekasi Utara, Kota Bks, Jawa Barat 17125",
     contact_phone: "+62 897 8638 849",
     contact_email: "srbmotorsbekasi@gmail.com",
-    social_instagram: "https://instagram.com",
-    social_facebook: "https://facebook.com",
-    social_youtube: "https://youtube.com",
     social_tiktok: "https://www.tiktok.com/@srb.motors",
   };
 
@@ -238,9 +232,6 @@ export function Footer({ compact = false }: { compact?: boolean }) {
             </span>
             <div className="flex items-center gap-2">
               {[
-                { Icon: Instagram, href: settings.social_instagram, label: "Instagram" },
-                { Icon: Facebook, href: settings.social_facebook, label: "Facebook" },
-                { Icon: Youtube, href: settings.social_youtube, label: "YouTube" },
                 { Icon: TikTokIcon, href: settings.social_tiktok, label: "TikTok" },
               ].map(({ Icon, href, label }, i) => (
                 <a
