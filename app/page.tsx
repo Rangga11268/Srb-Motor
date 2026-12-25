@@ -11,17 +11,13 @@ import { ShowroomMap } from "@/components/home/ShowroomMap";
 import { motors } from "@/lib/motor-data";
 import {
   ChevronRight,
-  Star,
   ShieldCheck,
   Truck,
   Clock,
   ArrowRight,
   Search,
   MapPin,
-  Bike,
   MessageCircle,
-  Users,
-  Award,
   Navigation,
 } from "lucide-react";
 
@@ -150,51 +146,6 @@ export default function Home() {
             <p className="text-[#757575] text-sm">Temukan unit spesifik</p>
           </div>
           <QuickSearchBar />
-        </div>
-      </section>
-
-      {/* STATS COUNTER BAR (High Contrast) */}
-      <section className="bg-[#111111] border-b border-gray-800">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
-            {[
-              {
-                label: "Unit Terjual",
-                value: "10.000+",
-                icon: <Bike className="w-5 h-5 text-[#1c69d4]" />,
-              },
-              {
-                label: "Teknisi Ahli",
-                value: "25+",
-                icon: <Award className="w-5 h-5 text-[#1c69d4]" />,
-              },
-              {
-                label: "Pelanggan Puas",
-                value: "8.500+",
-                icon: <Users className="w-5 h-5 text-[#1c69d4]" />,
-              },
-              {
-                label: "Tahun Pengalaman",
-                value: "12 Tahun",
-                icon: <Clock className="w-5 h-5 text-[#1c69d4]" />,
-              },
-            ].map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center md:items-start gap-3"
-              >
-                <div className="flex items-center gap-3">
-                  {stat.icon}
-                  <span className="text-2xl md:text-3xl font-black text-white tracking-tighter uppercase">
-                    {stat.value}
-                  </span>
-                </div>
-                <span className="text-[10px] font-bold text-gray-500 uppercase tracking-[0.3em]">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -372,79 +323,6 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CUSTOMER REVIEWS (Social Proof) */}
-      <section className="py-32 bg-[#fafafa]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-            <div className="space-y-4">
-              <span className="text-[#1c69d4] font-black text-[10px] tracking-[0.4em] uppercase block">
-                EVIDENCE OF EXCELLENCE
-              </span>
-              <h2 className="text-5xl font-black text-[#262626] uppercase tracking-tighter leading-none">
-                APA KATA <span className="text-gray-400">MEREKA?</span>
-              </h2>
-            </div>
-            <div className="flex items-center gap-4 border border-gray-200 bg-white p-6">
-              <div className="flex text-yellow-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
-                ))}
-              </div>
-              <span className="text-[11px] font-black text-[#262626] uppercase tracking-[0.2em]">
-                Rating Rata-rata 4.9/5
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Andi Saputra",
-                date: "2 minggu lalu",
-                text: "Pelayanan sangat cepat. Kredit disetujui dalam hitungan jam dan unit langsung dikirim besoknya. Rekomendasi sekali!",
-              },
-              {
-                name: "Siti Rahma",
-                date: "1 bulan lalu",
-                text: "Motor Honda PCX saya sampai dengan mulus. Teknisi servis di SRB juga sangat detail saat menjelaskan perawatan pertama.",
-              },
-              {
-                name: "Budi Hermawan",
-                date: "3 bulan lalu",
-                text: "Harga paling jujur dibanding dealer lain yang sudah saya kunjungi. Bonusnya juga banyak. Terima kasih SRB Motor!",
-              },
-            ].map((review, i) => (
-              <div
-                key={i}
-                className="bg-white border border-gray-200 p-10 hover:shadow-xl transition-all h-full flex flex-col group"
-              >
-                <div className="flex text-[#1c69d4] mb-8 group-hover:scale-110 transition-transform duration-300">
-                  {[...Array(5)].map((_, idx) => (
-                    <Star key={idx} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
-                <p className="text-gray-600 font-medium italic text-base leading-relaxed mb-8 flex-grow">
-                  &quot;{review.text}&quot;
-                </p>
-                <div className="pt-8 border-t border-gray-100 flex items-center justify-between">
-                  <div>
-                    <h5 className="font-black text-[#262626] uppercase text-[12px] tracking-widest">
-                      {review.name}
-                    </h5>
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">
-                      {review.date}
-                    </p>
-                  </div>
-                  <div className="w-10 h-10 bg-gray-100 flex items-center justify-center text-gray-400 font-black text-xs uppercase">
-                    SRB
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>

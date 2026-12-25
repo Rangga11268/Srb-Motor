@@ -29,19 +29,11 @@ export function MotorCard({ motor }: MotorCardProps) {
     return cleanPrice === 0 ? priceStr : cleanPrice.toLocaleString("id-ID");
   };
 
-  // Check if item is "sold out" or similar (for demo, let's assume all are available, or mark specific ones)
-  const isAvailable = true; 
-
   return (
     <Link href={`/motor/${motor.id}`} className="group block h-full">
       <div className="flex flex-col h-full rounded-none bg-white group-hover:bg-[#f9f9f9] transition-colors border border-gray-200 p-6 relative">
         {/* Status & Promo Badges - Sharp Rectangles */}
         <div className="absolute top-6 left-6 flex flex-col gap-2 z-20">
-          {!isAvailable && (
-            <div className="bg-[#262626] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 border border-transparent shadow-none rounded-none">
-              Terjual
-            </div>
-          )}
           {motor.tag && (
             <div className="bg-[#1c69d4] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-none">
               {motor.tag}
@@ -60,8 +52,8 @@ export function MotorCard({ motor }: MotorCardProps) {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className={`object-contain filter transition-transform duration-700 ease-out group-hover:scale-105 ${
-              !isAvailable ? "opacity-30 grayscale" : ""
-            } ${imageLoading ? "opacity-0" : "opacity-100 transition-opacity duration-300"}`}
+              imageLoading ? "opacity-0" : "opacity-100 transition-opacity duration-300"
+            }`}
             onLoad={() => setImageLoading(false)}
             onError={() => {
               setImgError(true);
